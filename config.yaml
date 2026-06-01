@@ -1,0 +1,53 @@
+# Tesla Financial RAG — Configuration
+# =========================================
+
+# Embedding provider settings
+embedding:
+  # "local" | "openai" | "dashscope"
+  provider: "local"
+
+  # Local model (only used when provider = "local")
+  # Options:
+  #   BAAI/bge-small-en-v1.5   (~130 MB, recommended for CPU)
+  #   BAAI/bge-large-en-v1.5   (~1.3 GB, better quality, needs GPU)
+  #   sentence-transformers/all-MiniLM-L6-v2  (~90 MB, fastest)
+  local_model: "BAAI/bge-small-en-v1.5"
+
+  # Batch size for embedding
+  batch_size: 32
+
+  # OpenAI model (only used when provider = "openai")
+  # Set env var OPENAI_API_KEY before use
+  openai_model: "text-embedding-3-small"
+
+  # DashScope model (only used when provider = "dashscope")
+  # Set env var DASHSCOPE_API_KEY before use
+  dashscope_model: "text-embedding-v2"
+
+# ChromaDB settings (C/S mode: run "python run_server.py" first)
+chromadb:
+  mode: "http"              # "http" (C/S) | "local" (embedded, single-process)
+  host: "localhost"
+  port: 8000
+  persist_directory: "data/vectordb"   # 如路径含非 ASCII 字符（如中文），请改为纯 ASCII 绝对路径
+  collection_name: "tesla_financial"
+
+# Chunk input
+input:
+  chunks_file: "data/chunks/chunks.jsonl"
+
+# Hybrid search settings
+hybrid_search:
+  kw_weight: 0.3        # BM25 keyword weight in RRF
+  vec_weight: 0.7       # vector semantic weight in RRF
+  rrf_k: 60             # RRF rank-smoothing constant
+  oversampling: 20      # candidates per retriever (top_k capped)
+
+# LLM settings (for QA pipeline)
+llm:
+  provider: "deepseek"          # deepseek | openai | dashscope
+  model: "deepseek-v4-pro"        # deepseek-chat | deepseek-reasoner
+  
+  api_key_env: "DEEPSEEK_API_KEY"
+  base_url: "https://api.deepseek.com"
+  max_context_tokens: 200000

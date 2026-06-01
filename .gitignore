@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Generated data (users run pipeline to regenerate)
+data/vectordb/
+data/chunks/
+data/parsed/
+data/test_hnsw/
+
+# Environment secrets
+.env
+
+# IDE
+.vscode/
+.idea/
